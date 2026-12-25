@@ -1,0 +1,37 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Datasets (raw and processed data are kept locally, not committed to Git)
+data/raw/*
+data/processed/*
+data/external/*
+
+# Saved ML models and local databases
+models/*.joblib
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated outputs
+outputs/plots/*
+outputs/predictions/*
+
+# Environment variables and secrets
+.env
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

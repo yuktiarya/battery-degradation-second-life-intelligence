@@ -1,0 +1,224 @@
+{
+  "primary_model": "LinearRegression",
+  "overall_test_metrics": {
+    "mae": 0.061992194794852074,
+    "mse": 0.03358172007974171,
+    "rmse": 0.18325315844410897,
+    "r2": 0.875215999875955
+  },
+  "per_test_battery_metrics": [
+    {
+      "mae": 0.012323255509161087,
+      "mse": 0.00024265818038005462,
+      "rmse": 0.015577489540360943,
+      "r2": 0.9405456682701193,
+      "battery_id": "B0029",
+      "n_cycles": 39,
+      "ambient_temperature": 43.0
+    },
+    {
+      "mae": 0.04441182773026921,
+      "mse": 0.013103435915567679,
+      "rmse": 0.11447024030536355,
+      "r2": 0.8162235303999046,
+      "battery_id": "B0033",
+      "n_cycles": 196,
+      "ambient_temperature": 24.0
+    },
+    {
+      "mae": 0.04361801842604405,
+      "mse": 0.01331612430195372,
+      "rmse": 0.11539551248620425,
+      "r2": 0.8582146237147881,
+      "battery_id": "B0038",
+      "n_cycles": 46,
+      "ambient_temperature": 24.0
+    },
+    {
+      "mae": 0.07529740663763819,
+      "mse": 0.037245007263805835,
+      "rmse": 0.19298965584664332,
+      "r2": 0.9314843856402653,
+      "battery_id": "B0042",
+      "n_cycles": 110,
+      "ambient_temperature": 22.0
+    },
+    {
+      "mae": 0.0578413999317817,
+      "mse": 0.03273210857678054,
+      "rmse": 0.18092017183492984,
+      "r2": 0.9327952620844615,
+      "battery_id": "B0044",
+      "n_cycles": 110,
+      "ambient_temperature": 22.0
+    },
+    {
+      "mae": 0.037302239433492326,
+      "mse": 0.002229078201264907,
+      "rmse": 0.04721311471683379,
+      "r2": 0.8190293957847503,
+      "battery_id": "B0047",
+      "n_cycles": 68,
+      "ambient_temperature": 4.0
+    },
+    {
+      "mae": 0.0580096385643678,
+      "mse": 0.006397926318006095,
+      "rmse": 0.07998703843752496,
+      "r2": 0.8606599487083999,
+      "battery_id": "B0049",
+      "n_cycles": 22,
+      "ambient_temperature": 4.0
+    },
+    {
+      "mae": 0.6634259636201953,
+      "mse": 0.6974514326232312,
+      "rmse": 0.8351355773904205,
+      "r2": -0.9242644100909327,
+      "battery_id": "B0050",
+      "n_cycles": 18,
+      "ambient_temperature": 4.0
+    },
+    {
+      "mae": 0.02399013721845169,
+      "mse": 0.0010772495433251734,
+      "rmse": 0.032821479907602785,
+      "r2": 0.742584892268598,
+      "battery_id": "B0055",
+      "n_cycles": 101,
+      "ambient_temperature": 4.0
+    }
+  ],
+  "top_capacity_features": [
+    {
+      "feature": "discharge_mean_temp",
+      "importance": 0.11145388281071775,
+      "signed_value": -0.11145388281071775,
+      "method": "standardized_linear_coefficient"
+    },
+    {
+      "feature": "capacity_fade_rated_pct",
+      "importance": 0.0941645460011243,
+      "signed_value": -0.0941645460011243,
+      "method": "standardized_linear_coefficient"
+    },
+    {
+      "feature": "Capacity",
+      "importance": 0.09416454600112413,
+      "signed_value": 0.09416454600112413,
+      "method": "standardized_linear_coefficient"
+    },
+    {
+      "feature": "soh_rated_pct",
+      "importance": 0.09416454600112403,
+      "signed_value": 0.09416454600112403,
+      "method": "standardized_linear_coefficient"
+    },
+    {
+      "feature": "prev_capacity",
+      "importance": 0.09106874349198055,
+      "signed_value": 0.09106874349198055,
+      "method": "standardized_linear_coefficient"
+    },
+    {
+      "feature": "ambient_temperature",
+      "importance": 0.08449432860009627,
+      "signed_value": 0.08449432860009627,
+      "method": "standardized_linear_coefficient"
+    },
+    {
+      "feature": "discharge_max_temp",
+      "importance": 0.06405283196192427,
+      "signed_value": 0.06405283196192427,
+      "method": "standardized_linear_coefficient"
+    },
+    {
+      "feature": "charge_mean_temp",
+      "importance": 0.05792627181571445,
+      "signed_value": -0.05792627181571445,
+      "method": "standardized_linear_coefficient"
+    },
+    {
+      "feature": "last_Rct",
+      "importance": 0.04411841525569905,
+      "signed_value": -0.04411841525569905,
+      "method": "standardized_linear_coefficient"
+    },
+    {
+      "feature": "discharge_max_voltage",
+      "importance": 0.03911721077736658,
+      "signed_value": -0.03911721077736658,
+      "method": "standardized_linear_coefficient"
+    }
+  ],
+  "top_rul_features": [
+    {
+      "feature": "charge_mean_current",
+      "importance": 0.14010792961887772,
+      "signed_value": 0.14010792961887772,
+      "method": "tree_feature_importance"
+    },
+    {
+      "feature": "capacity_fade_rate",
+      "importance": 0.1075333430395618,
+      "signed_value": 0.1075333430395618,
+      "method": "tree_feature_importance"
+    },
+    {
+      "feature": "last_Rct",
+      "importance": 0.10453836369626113,
+      "signed_value": 0.10453836369626113,
+      "method": "tree_feature_importance"
+    },
+    {
+      "feature": "discharge_cycle",
+      "importance": 0.104324474676218,
+      "signed_value": 0.104324474676218,
+      "method": "tree_feature_importance"
+    },
+    {
+      "feature": "discharge_max_voltage",
+      "importance": 0.09052624356479563,
+      "signed_value": 0.09052624356479563,
+      "method": "tree_feature_importance"
+    },
+    {
+      "feature": "rolling_capacity_mean_5",
+      "importance": 0.0855850009280608,
+      "signed_value": 0.0855850009280608,
+      "method": "tree_feature_importance"
+    },
+    {
+      "feature": "duration_sec",
+      "importance": 0.08444053885850197,
+      "signed_value": 0.08444053885850197,
+      "method": "tree_feature_importance"
+    },
+    {
+      "feature": "capacity_fade_relative_pct",
+      "importance": 0.05381878989059383,
+      "signed_value": 0.05381878989059383,
+      "method": "tree_feature_importance"
+    },
+    {
+      "feature": "last_Re",
+      "importance": 0.042591288796012226,
+      "signed_value": 0.042591288796012226,
+      "method": "tree_feature_importance"
+    },
+    {
+      "feature": "ambient_temperature",
+      "importance": 0.03509662582402315,
+      "signed_value": 0.03509662582402315,
+      "method": "tree_feature_importance"
+    }
+  ],
+  "plots": [
+    "D:\\python\\Y_PROJECTS\\Battery Degradation & Second-Life Intelligence System\\outputs\\plots\\eval_01_actual_vs_predicted_capacity.png",
+    "D:\\python\\Y_PROJECTS\\Battery Degradation & Second-Life Intelligence System\\outputs\\plots\\eval_02_residual_plot.png",
+    "D:\\python\\Y_PROJECTS\\Battery Degradation & Second-Life Intelligence System\\outputs\\plots\\eval_03_model_comparison.png",
+    "D:\\python\\Y_PROJECTS\\Battery Degradation & Second-Life Intelligence System\\outputs\\plots\\eval_04_battery_wise_prediction_comparison.png",
+    "D:\\python\\Y_PROJECTS\\Battery Degradation & Second-Life Intelligence System\\outputs\\plots\\eval_05_degradation_prediction_curve.png",
+    "D:\\python\\Y_PROJECTS\\Battery Degradation & Second-Life Intelligence System\\outputs\\plots\\eval_06_feature_influence.png"
+  ]
+}

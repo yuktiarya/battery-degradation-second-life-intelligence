@@ -1,0 +1,237 @@
+{
+  "feature_columns": [
+    "discharge_cycle",
+    "ambient_temperature",
+    "Capacity",
+    "prev_capacity",
+    "capacity_change",
+    "capacity_fade_rate",
+    "rolling_capacity_mean_5",
+    "rolling_capacity_std_5",
+    "soh_rated_pct",
+    "soh_relative_initial_pct",
+    "capacity_fade_rated_pct",
+    "capacity_fade_relative_pct",
+    "duration_sec",
+    "discharge_mean_voltage",
+    "discharge_min_voltage",
+    "discharge_max_voltage",
+    "discharge_mean_current",
+    "discharge_mean_temp",
+    "discharge_max_temp",
+    "charge_duration_sec",
+    "charge_mean_voltage",
+    "charge_mean_current",
+    "charge_mean_temp",
+    "last_Re",
+    "last_Rct"
+  ],
+  "rated_capacity_ah": 2.0,
+  "eol_capacity_ah": 1.4,
+  "primary_target": "target_next_capacity",
+  "primary_best_model": "LinearRegression",
+  "primary_model_path": "D:\\python\\Y_PROJECTS\\Battery Degradation & Second-Life Intelligence System\\models\\best_battery_model.joblib",
+  "secondary_target": "target_rul_cycles",
+  "secondary_best_model": "GradientBoostingRegressor",
+  "secondary_model_path": "D:\\python\\Y_PROJECTS\\Battery Degradation & Second-Life Intelligence System\\models\\best_rul_model.joblib",
+  "capacity_results": {
+    "target_column": "target_next_capacity",
+    "train_rows": 2002,
+    "test_rows": 710,
+    "train_battery_ids": [
+      "B0005",
+      "B0006",
+      "B0007",
+      "B0018",
+      "B0025",
+      "B0026",
+      "B0027",
+      "B0028",
+      "B0030",
+      "B0031",
+      "B0032",
+      "B0034",
+      "B0036",
+      "B0039",
+      "B0040",
+      "B0041",
+      "B0043",
+      "B0045",
+      "B0046",
+      "B0048",
+      "B0051",
+      "B0052",
+      "B0053",
+      "B0054",
+      "B0056"
+    ],
+    "test_battery_ids": [
+      "B0029",
+      "B0033",
+      "B0038",
+      "B0042",
+      "B0044",
+      "B0047",
+      "B0049",
+      "B0050",
+      "B0055"
+    ],
+    "best_model_name": "LinearRegression",
+    "models": {
+      "LinearRegression": {
+        "cv_group_kfold": {
+          "n_splits": 5,
+          "mae": 0.03595868439460543,
+          "mse": 0.006907843973516993,
+          "rmse": 0.08311344039033033,
+          "r2": 0.9406253024007615
+        },
+        "train": {
+          "mae": 0.027039863225212752,
+          "mse": 0.00578534328534065,
+          "rmse": 0.07606144414445895,
+          "r2": 0.9676377858988797
+        },
+        "test": {
+          "mae": 0.061992194794852074,
+          "mse": 0.03358172007974171,
+          "rmse": 0.18325315844410897,
+          "r2": 0.875215999875955
+        }
+      },
+      "RandomForestRegressor": {
+        "cv_group_kfold": {
+          "n_splits": 5,
+          "mae": 0.06644394769154799,
+          "mse": 0.023956333834306377,
+          "rmse": 0.15477833774241917,
+          "r2": 0.8778863440367741
+        },
+        "train": {
+          "mae": 0.014391179050810922,
+          "mse": 0.003136150912855124,
+          "rmse": 0.05600134741999628,
+          "r2": 0.9824569118391969
+        },
+        "test": {
+          "mae": 0.06317064349940582,
+          "mse": 0.029001710183170566,
+          "rmse": 0.17029888485592196,
+          "r2": 0.8922345431234353
+        }
+      },
+      "GradientBoostingRegressor": {
+        "cv_group_kfold": {
+          "n_splits": 5,
+          "mae": 0.0950086131155295,
+          "mse": 0.03226034477612649,
+          "rmse": 0.17961164988977327,
+          "r2": 0.7868182800978633
+        },
+        "train": {
+          "mae": 0.013728049558799742,
+          "mse": 0.0008404884258922964,
+          "rmse": 0.028991178415033365,
+          "r2": 0.9952984524778051
+        },
+        "test": {
+          "mae": 0.09037489749771267,
+          "mse": 0.030983692776526683,
+          "rmse": 0.17602185312206745,
+          "r2": 0.8848698305480243
+        }
+      }
+    }
+  },
+  "rul_results": {
+    "target_column": "target_rul_cycles",
+    "train_rows": 476,
+    "test_rows": 285,
+    "train_battery_ids": [
+      "B0018",
+      "B0033",
+      "B0034",
+      "B0040",
+      "B0042",
+      "B0043",
+      "B0044",
+      "B0046",
+      "B0047",
+      "B0048",
+      "B0049",
+      "B0052"
+    ],
+    "test_battery_ids": [
+      "B0005",
+      "B0006",
+      "B0039",
+      "B0050"
+    ],
+    "best_model_name": "GradientBoostingRegressor",
+    "models": {
+      "LinearRegression": {
+        "cv_group_kfold": {
+          "n_splits": 5,
+          "mae": 98.34607710661508,
+          "mse": 22846.187269556696,
+          "rmse": 151.14955266078923,
+          "r2": -29.81781038792
+        },
+        "train": {
+          "mae": 7.056864246771677,
+          "mse": 86.90484789131584,
+          "rmse": 9.322276969245005,
+          "r2": 0.8772194077167987
+        },
+        "test": {
+          "mae": 25.48948784584199,
+          "mse": 795.0027151156411,
+          "rmse": 28.195792507316426,
+          "r2": 0.3416886150848205
+        }
+      },
+      "RandomForestRegressor": {
+        "cv_group_kfold": {
+          "n_splits": 5,
+          "mae": 25.736025065649375,
+          "mse": 946.2524923023778,
+          "rmse": 30.761217341034765,
+          "r2": -1.7588836625821638
+        },
+        "train": {
+          "mae": 1.5164756470170597,
+          "mse": 12.139412718104776,
+          "rmse": 3.4841660003657657,
+          "r2": 0.9828492389128493
+        },
+        "test": {
+          "mae": 18.594478129375894,
+          "mse": 585.512973373137,
+          "rmse": 24.19737534058471,
+          "r2": 0.5151590691976355
+        }
+      },
+      "GradientBoostingRegressor": {
+        "cv_group_kfold": {
+          "n_splits": 5,
+          "mae": 24.94444280565299,
+          "mse": 882.9300271565144,
+          "rmse": 29.714138506046485,
+          "r2": -1.3778650935128574
+        },
+        "train": {
+          "mae": 0.6481389928370088,
+          "mse": 0.7894019694112986,
+          "rmse": 0.8884829595503217,
+          "r2": 0.9988847199701096
+        },
+        "test": {
+          "mae": 18.19676539890148,
+          "mse": 572.8492717476273,
+          "rmse": 23.934269818559898,
+          "r2": 0.525645396850025
+        }
+      }
+    }
+  }
+}

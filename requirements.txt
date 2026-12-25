@@ -1,0 +1,25 @@
+# Core data manipulation and numerical computing
+numpy
+pandas
+scipy
+
+# Visualization
+matplotlib
+seaborn
+plotly
+
+# Machine learning and model serialization
+scikit-learn
+joblib
+
+# Backend API
+fastapi
+uvicorn
+pydantic
+
+# Frontend dashboard
+streamlit
+requests
+
+# Testing
+pytest
