@@ -258,24 +258,5 @@ Open Swagger UI: `http://127.0.0.1:8000/docs`
 
 ---
 
-## 12. Interview-Ready Project Summary & Q&A
 
-### 60-Second Interview Pitch
-> "I built an end-to-end Battery Degradation & Second-Life Intelligence System using NASA's Li-ion 18650 aging dataset across 34 cells and 7,565 cycle logs. I designed a leakage-free preprocessing and causal feature engineering pipeline that tracks SOH, capacity fade, past rolling averages, and prior EIS impedance, and validates models strictly at the `battery_id` group level using `GroupShuffleSplit` and `GroupKFold`. Interestingly, a simple regularized-by-pipeline `LinearRegression` achieved the best cross-cell CV RMSE (`0.0831 Ah`, held-out test `MAE = 0.0620 Ah`, $R^2 = 0.8752$) for next-cycle capacity while Gradient Boosting overfit training cells, whereas RUL estimation highlighted the real challenge of generalizing across heterogeneous temperatures with only 16 EOL cells (`Test MAE = 18.20` cycles). I wrapped the shared inference and cautious second-life screening logic in a FastAPI REST service, SQLite history store, and interactive Streamlit/Plotly dashboard with automated `pytest` tests."
 
-### Key Technical Interview Questions & Answers
-
-1. **Why didn't you use random `train_test_split` on the cycle dataset?**  
-   Cycles from the same battery cell are strongly autocorrelated. Random splitting leaks near-identical cycles from the same cell into both train and test, inflating $R^2$ without measuring generalization to unseen batteries. Using `GroupShuffleSplit` and `GroupKFold` grouped by `battery_id` ensures zero battery overlap.
-
-2. **Why did `LinearRegression` outperform `GradientBoostingRegressor` in 5-fold GroupKFold CV for capacity prediction?**  
-   Next-cycle capacity ($C_{t+1}$) is closely driven by current capacity ($C_t$) and recent fade rate. With only 25 training cells, `GradientBoostingRegressor` memorized training-cell nuances (`Train R² = 0.9953` vs. `CV R² = 0.7868`), whereas `LinearRegression` generalized more reliably across unseen cells (`CV R² = 0.9406`, `CV RMSE = 0.0831 Ah`).
-
-3. **How did you prevent data leakage during preprocessing and feature engineering?**  
-   First, each discharge cycle only receives the most recent *preceding* charge and impedance readings—never future ones. Second, lag/rolling features use backward-only `.shift(1)` and `.rolling(5)` windows. Third, `SimpleImputer` and `StandardScaler` live inside `sklearn.pipeline.Pipeline`, fitting only on training folds.
-
-4. **Why do you separate Rated SOH from Relative-to-Initial Measured Capacity?**  
-   A cell rated at `2.0 Ah` might measure `1.856 Ah` at cycle 1 (`92.8%` rated SOH vs. `100%` relative to cycle 1). Mixing those two baselines inconsistently shifts degradation percentages and EOL thresholds across cells.
-
-5. **Why can't SOH alone decide whether a battery is safe for second-life reuse?**  
-   A cell can retain `> 80%` capacity while suffering elevated operating temperatures (e.g., `B0029` reached `60.3 °C`), high internal resistance, or rapid capacity fade. Second-life screening must combine multiple health/thermal indicators and explicitly state that electrical, thermal, and mechanical safety testing is required before real reuse.
